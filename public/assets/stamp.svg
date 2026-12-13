@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Dear Endo Sister stamp">
-  <defs>
-    <path id="ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/>
-  </defs>
-  <circle cx="100" cy="100" r="96" fill="#FFF3B2"/>
-  <circle cx="100" cy="100" r="92" fill="none" stroke="#AA0003" stroke-width="4"/>
-  <circle cx="100" cy="100" r="56" fill="none" stroke="#AA0003" stroke-width="2.5"/>
-  <text font-family="'DM Sans', Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="3.2" fill="#AA0003">
-    <textPath href="#ring" startOffset="0">DEAR ENDO SISTER • LETTERS OF LOVE •</textPath>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Dear Endo Sister">
+  <defs><path id="ring" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"/></defs>
+  <circle cx="100" cy="100" r="94" fill="#FFF3B2"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#AA0003" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="52" fill="none" stroke="#AA0003" stroke-width="1.5"/>
+  <text font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="15" letter-spacing="4.6" fill="#AA0003">
+    <textPath href="#ring">DEAR ENDO SISTER ★ LETTERS OF LOVE ★</textPath>
   </text>
-  <!-- heart -->
-  <path d="M100 132 C 72 112, 64 96, 72 84 C 80 72, 96 74, 100 88 C 104 74, 120 72, 128 84 C 136 96, 128 112, 100 132 Z" fill="#FFA1C2" stroke="#AA0003" stroke-width="3.5" stroke-linejoin="round"/>
-  <text x="100" y="112" text-anchor="middle" font-family="'Gochi Hand', 'Comic Sans MS', cursive" font-size="26" fill="#AA0003">des</text>
+  <text x="100" y="114" text-anchor="middle" font-family="'Instrument Serif', 'Times New Roman', serif" font-style="italic" font-size="44" fill="#AA0003">des</text>
 </svg>

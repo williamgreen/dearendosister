@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About · Dear Endo Sister</title>
+  <meta name="description" content="Why Dear Endo Sister exists, and how the letters work." />
+  <meta name="theme-color" content="#FBF3EE" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="/" aria-label="Dear Endo Sister, home"><span class="logo-word">dear endo <span>sister</span></span></a>
+    <div class="bar-actions">
+      <a class="text-link hide-sm" href="/">Read letters</a>
+      <button class="pill" data-write>Write a letter</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="label kicker">About</p>
+        <h1 class="section-title">My story, and why <em>this exists</em></h1>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px">
+      <div class="wrap prose">
+        <!-- TODO: replace with the founder's own story -->
+        <p>It took years, and more appointments than I can count, before anyone took my pain seriously. I was told it was normal. That I had a low pain threshold. That it was stress. That I should simply get on with it.</p>
+        <p>What got me through wasn't a doctor. It was other women who had been there, who said "I believe you" before anyone else did.</p>
+        <p>Dear Endo Sister is my way of passing that on: a place where those words are always waiting, written by people who truly understand, for whenever you need them.</p>
+        <p class="signature">with love, the founder</p>
+      </div>
+    </section>
+
+    <section class="section" id="how" style="padding-top: 0">
+      <div class="wrap">
+        <p class="label kicker">How it works</p>
+        <h2 class="section-title">Simple, slow, and <em>kind</em></h2>
+        <ol class="steps">
+          <li><span class="label"><span>01</span><span>★</span></span><h3>You write</h3><p>The letter you wish someone had written to you. No account, no email address. Your name is optional.</p></li>
+          <li><span class="label"><span>02</span><span>★</span></span><h3>We read it</h3><p>Every letter is read by a real person before it's published, so this stays a safe and gentle place.</p></li>
+          <li><span class="label"><span>03</span><span>★</span></span><h3>It finds someone</h3><p>Your letter joins the pile, waiting for a sister who needs to hear from you.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="letters-by-email" style="padding-top: 0">
+      <div class="wrap">
+        <div class="signup">
+          <div>
+            <p class="label kicker">Letters by email</p>
+            <h3>A letter, now and then</h3>
+            <p>Every so often we'll send you a letter from a sister. Nothing else, and you can unsubscribe at any time.</p>
+          </div>
+          <form class="inline-form" id="subscribe-form">
+            <label class="sr-only" for="sub-email">Email address</label>
+            <input id="sub-email" class="field" type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="pill" type="submit">Sign up</button>
+            <p class="form-msg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div>
+        <a class="logo" href="/"><span class="logo-word">dear endo <span>sister</span></span></a>
+        <p>A peer-support project. Letters are shared experiences, not medical advice.</p>
+      </div>
+      <nav aria-label="More">
+        <a class="text-link" href="/">Letters</a>
+        <a class="text-link" href="/guidelines.html">Guidelines</a>
+        <a class="text-link" href="/#help">Find help</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

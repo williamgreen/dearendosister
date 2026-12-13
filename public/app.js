@@ -1,5 +1,5 @@
-// Dear Endo Sister: front-end
-// Topics are defined once here and mirrored in api/_lib.js (keep the ids in sync).
+// Dear Endo Sister: front-end (shared by every page)
+// Topic ids must match TOPIC_IDS in api/_lib.js.
 const TOPICS = [
   { id: 'dismissed', label: 'Being dismissed' },
   { id: 'diagnosis', label: 'Diagnosis' },
@@ -12,279 +12,255 @@ const TOPICS = [
   { id: 'hope', label: 'Hope' },
 ];
 const topicLabel = (id) => TOPICS.find((t) => t.id === id)?.label ?? 'A letter';
+const THEMES = ['t-lemon', 't-slipper', 't-paper', 't-rose', 't-slipper', 't-lemon', 't-chilli'];
 
-// Shown only when the API isn't reachable (e.g. opening the site locally without a backend).
+// Shown only when the API can't be reached (local design preview). Never shown on a connected site.
 const SAMPLE_LETTERS = [
-  { id: 's1', topic: 'dismissed', name: 'Sam', body: "I know you've been told it's normal. That every woman has bad periods. That you just need to toughen up.\n\nI was told that for eleven years. I'm writing to tell you what I wish someone had told me: you are not exaggerating. You know your body. Keep asking. Keep pushing. You deserve to be believed the first time." },
-  { id: 's2', topic: 'pain-days', name: 'a sister', body: "If you're reading this curled up with a hot water bottle, I'm sending you the biggest hug.\n\nToday doesn't have to be productive. Getting through it is enough. Cancel the plans. Lie down. You are not lazy, you are in pain, and resting is not giving up." },
-  { id: 's3', topic: 'diagnosis', name: 'R.', body: "When I finally got my diagnosis I cried, and I didn't know if it was relief or grief. It was both.\n\nIt's okay to feel all of it. A name for it doesn't fix everything, but it does mean you were right all along. Be so proud of yourself for getting here." },
-  { id: 's4', topic: 'hope', name: 'Jess', body: "Five years ago I couldn't imagine a good day. Now I have more of them than bad ones.\n\nIt isn't a straight line, and some months are still hard. But it does change. You'll laugh until your stomach hurts for the right reasons again. Hold on for that." },
-  { id: 's5', topic: 'work', name: 'Priya', body: "To the sister who has smiled through a meeting while her insides felt like they were being wrung out: I see you.\n\nYou are not less capable because you need adjustments. Ask for them. The right people will understand, and the ones who don't are not your measure." },
-  { id: 's6', topic: 'love', name: 'M', body: "I was so scared nobody would want to deal with 'all of this'. I apologised constantly.\n\nYou don't need to apologise for being ill. The people who love you will want to sit on the bathroom floor with you. Let them." },
-  { id: 's7', topic: 'mind', name: 'a sister', body: "Chronic pain is exhausting in ways people can't see. If your mind feels as tired as your body, that makes complete sense.\n\nPlease be gentle with yourself, and please talk to someone. Needing support for your mental health is part of looking after your endo, not separate from it." },
+  { topic: 'dismissed', name: 'Sam', body: "I know you've been told it's normal. That every woman has bad periods. That you just need to toughen up.\n\nI was told that for eleven years. I'm writing to tell you what I wish someone had told me: you are not exaggerating. You know your body. Keep asking. You deserve to be believed the first time." },
+  { topic: 'pain-days', name: '', body: "If you're reading this curled around a hot water bottle, I'm sending you the gentlest hug.\n\nToday doesn't have to be productive. Getting through it is enough. Cancel the plans. Lie down. You are not lazy, you are in pain, and resting is not giving up." },
+  { topic: 'diagnosis', name: 'R.', body: "When I finally got my diagnosis I cried, and I didn't know if it was relief or grief. It was both.\n\nIt's okay to feel all of it. A name doesn't fix everything, but it does mean you were right all along. Be so proud of yourself for getting here." },
+  { topic: 'hope', name: 'Jess', body: "Five years ago I couldn't imagine a good day. Now I have more of them than bad ones.\n\nIt isn't a straight line, and some months are still hard. But it does change. You'll laugh until your stomach hurts for the right reasons again. Hold on for that." },
+  { topic: 'work', name: 'Priya', body: "To the sister who has smiled through a meeting while her insides felt like they were being wrung out: I see you.\n\nYou are not less capable because you need adjustments. Ask for them. The right people will understand, and the ones who don't are not your measure." },
+  { topic: 'love', name: 'M', body: "I was so scared nobody would want to deal with 'all of this'. I apologised constantly.\n\nYou don't need to apologise for being ill. The people who love you will want to sit on the bathroom floor with you. Let them." },
+  { topic: 'mind', name: '', body: "Chronic pain is exhausting in ways people can't see. If your mind feels as tired as your body, that makes complete sense.\n\nPlease be gentle with yourself, and please talk to someone. Looking after your mental health is part of looking after your endo, not separate from it." },
 ];
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const failedFetch = (e) => e instanceof TypeError;
 
-/* ---------------- nav ---------------- */
-const navToggle = $('.nav-toggle');
-const navLinks = $('#nav-links');
-navToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', String(open));
-});
-navLinks.addEventListener('click', (e) => {
-  if (e.target.closest('a')) { navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
-});
+/* ============ letters reader (home page only) ============ */
+const track = $('#track');
+if (track) {
+  const countEl = $('#count');
+  const prev = $('#prev');
+  const next = $('#next');
+  const select = $('#topic');
+  let all = [];
+  let active = 0;
 
-/* ---------------- letters deck ---------------- */
-const deck = $('#deck');
-const countEl = $('#count');
-const prevBtn = $('#prev');
-const nextBtn = $('#next');
-let allLetters = [];
-let filtered = [];
-let index = 0;
-let activeTopic = 'all';
+  select.innerHTML = `<option value="all">All letters</option>` + TOPICS.map((t) => `<option value="${t.id}">${t.label}</option>`).join('');
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
+  const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function renderTopics() {
-  const wrap = $('#topics');
-  const opts = [{ id: 'all', label: 'All letters' }, ...TOPICS];
-  wrap.innerHTML = opts.map((t) =>
-    `<button class="chip" role="radio" aria-checked="${t.id === activeTopic}" data-topic="${t.id}">${t.label}</button>`
-  ).join('');
-  wrap.onclick = (e) => {
-    const btn = e.target.closest('[data-topic]');
-    if (!btn) return;
-    activeTopic = btn.dataset.topic;
-    renderTopics();
-    applyFilter();
-  };
-}
+  const introCard = () => `
+    <article class="card t-chilli intro" data-intro>
+      <div class="card-top label"><span>Dear endo sister</span><span class="star">★</span></div>
+      <div>
+        <h1>Letters from women who were <em>dismissed.</em></h1>
+      </div>
+      <div style="display:grid;gap:22px">
+        <p>Written by people living with endometriosis, for anyone who needs to hear: you're not imagining it, and you're not alone.</p>
+        <span class="swipe-hint label">Swipe to read</span>
+      </div>
+    </article>`;
 
-function applyFilter() {
-  filtered = activeTopic === 'all' ? allLetters : allLetters.filter((l) => l.topic === activeTopic);
-  index = 0;
-  buildDeck();
-}
+  const letterCard = (l, i) => `
+    <article class="card ${THEMES[i % THEMES.length]}" aria-label="Letter about ${esc(topicLabel(l.topic))}">
+      <div class="card-top label"><span>No. ${String(l.no).padStart(3, '0')}</span><span class="star">★</span><span>${esc(topicLabel(l.topic))}</span></div>
+      <h2 class="card-greet">Dear endo sister,</h2>
+      <div class="card-body" tabindex="0">${esc(l.body)}</div>
+      <div class="card-sign"><span class="label">With love</span><em>${esc(l.name?.trim() || 'a sister')}</em></div>
+    </article>`;
 
-function letterHtml(l) {
-  const name = l.name?.trim() ? escapeHtml(l.name.trim()) : 'a sister';
-  return `
-    <div class="letter-inner">
-      <img class="letter-stamp" src="/assets/stamp.svg" alt="" />
-      <span class="letter-topic">${escapeHtml(topicLabel(l.topic))}</span>
-      <p class="letter-greeting">Dear endo sister,</p>
-      <div class="letter-body" tabindex="0">${escapeHtml(l.body)}</div>
-      <p class="letter-sign"><small>With love,</small>${name}</p>
-    </div>`;
-}
+  const emptyCard = (msg) => `
+    <article class="card t-lemon empty">
+      <p>${msg}</p>
+      <button class="pill" data-write>Write a letter</button>
+    </article>`;
 
-function buildDeck() {
-  deck.innerHTML = '';
-  if (!filtered.length) {
-    deck.innerHTML = `<div class="deck-empty">No letters about this yet.<br/>Could you write the first one?</div>`;
-    updateControls();
-    return;
+  function render() {
+    const topic = select.value;
+    const list = topic === 'all' ? all : all.filter((l) => l.topic === topic);
+    let html = topic === 'all' ? introCard() : '';
+    html += list.length ? list.map(letterCard).join('') : emptyCard(all.length ? 'No letters about this yet.<br>Could you write the first?' : 'The letterbox is waiting for its first letter.');
+    track.innerHTML = html;
+    track.scrollTo({ left: 0 });
+    active = 0;
+    updateActive();
   }
-  filtered.forEach((l, i) => {
-    const el = document.createElement('article');
-    el.className = 'letter';
-    el.dataset.i = i;
-    el.setAttribute('aria-label', `Letter ${i + 1} of ${filtered.length}`);
-    el.innerHTML = letterHtml(l);
-    deck.appendChild(el);
-  });
-  layout();
-}
 
-function layout() {
-  [...deck.children].forEach((el) => {
-    const i = Number(el.dataset.i);
-    const pos = i - index;
-    el.classList.remove('fly-left', 'fly-right');
-    el.dataset.pos = pos >= 0 && pos <= 2 ? String(pos) : 'hidden';
-    el.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
-    el.style.transform = '';
-  });
-  updateControls();
-}
+  const cards = () => [...track.children];
 
-function updateControls() {
-  const n = filtered.length;
-  countEl.textContent = n ? `Letter ${index + 1} of ${n}` : '';
-  prevBtn.disabled = index <= 0;
-  nextBtn.disabled = index >= n - 1;
-}
-
-function go(dir) {
-  const next = index + dir;
-  if (next < 0 || next >= filtered.length) return;
-  if (dir > 0) {
-    const current = deck.querySelector(`[data-i="${index}"]`);
-    current?.classList.add('fly-left');
-    index = next;
-    setTimeout(layout, 450);
-    // keep the flying card visible briefly before re-layout
-    deck.querySelectorAll('.letter').forEach((el) => {
-      const pos = Number(el.dataset.i) - index;
-      if (el !== current) el.dataset.pos = pos >= 0 && pos <= 2 ? String(pos) : 'hidden';
+  function updateActive() {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    cards().forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
     });
-    updateControls();
-  } else {
-    index = next;
-    layout();
+    active = best;
+    cards().forEach((c, i) => c.classList.toggle('is-active', i === best));
+    const letters = cards().filter((c) => !c.matches('[data-intro], .empty'));
+    const idx = letters.indexOf(cards()[best]);
+    countEl.textContent = !letters.length ? '' : idx < 0 ? `${letters.length} letters` : `${idx + 1} / ${letters.length}`;
+    prev.disabled = best === 0;
+    next.disabled = best >= cards().length - 1;
   }
-}
 
-prevBtn.addEventListener('click', () => go(-1));
-nextBtn.addEventListener('click', () => go(1));
-$('#shuffle').addEventListener('click', () => { filtered = shuffle(filtered); index = 0; buildDeck(); });
-
-document.addEventListener('keydown', (e) => {
-  if (e.target.closest('input, textarea, select')) return;
-  const r = deck.getBoundingClientRect();
-  const visible = r.top < innerHeight && r.bottom > 0;
-  if (!visible) return;
-  if (e.key === 'ArrowRight') go(1);
-  if (e.key === 'ArrowLeft') go(-1);
-});
-
-// Swipe / drag the top letter
-let drag = null;
-deck.addEventListener('pointerdown', (e) => {
-  const card = e.target.closest('.letter[data-pos="0"]');
-  if (!card || e.target.closest('.letter-body') && e.pointerType === 'mouse') return;
-  drag = { card, x: e.clientX, y: e.clientY, dx: 0, moved: false };
-});
-deck.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  drag.dx = e.clientX - drag.x;
-  const dy = e.clientY - drag.y;
-  if (!drag.moved && Math.abs(drag.dx) > 8 && Math.abs(drag.dx) > Math.abs(dy)) {
-    drag.moved = true;
-    drag.card.classList.add('dragging');
-    drag.card.setPointerCapture(e.pointerId);
+  function goTo(i) {
+    const c = cards()[Math.max(0, Math.min(i, cards().length - 1))];
+    if (!c) return;
+    track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: 'smooth' });
   }
-  if (drag.moved) drag.card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 20}deg)`;
-});
-const endDrag = () => {
-  if (!drag) return;
-  const { card, dx, moved } = drag;
-  drag = null;
-  if (!moved) return;
-  card.classList.remove('dragging');
-  card.style.transform = '';
-  if (dx < -80) go(1);
-  else if (dx > 80) go(-1);
-};
-deck.addEventListener('pointerup', endDrag);
-deck.addEventListener('pointercancel', endDrag);
 
-async function loadLetters() {
-  try {
-    const res = await fetch('/api/letters', { headers: { accept: 'application/json' } });
-    if (!res.ok) throw new Error(res.status);
-    const data = await res.json();
-    allLetters = shuffle(data.letters || []);
-    if (!allLetters.length) {
-      deck.innerHTML = `<div class="deck-empty">The letterbox is waiting for its first letter.<br/>Would you write it?</div>`;
-      return;
-    }
-  } catch {
-    allLetters = shuffle(SAMPLE_LETTERS);
-    $('#preview-note').hidden = false;
-  }
-  applyFilter();
-}
-
-/* ---------------- write form ---------------- */
-const form = $('#letter-form');
-const body = $('#body');
-const charCount = $('#char-count');
-const msg = $('#letter-msg');
-let chosenTopic = null;
-
-const pick = $('#topic-pick');
-pick.innerHTML = TOPICS.map((t) => `<button type="button" class="chip" data-topic="${t.id}" aria-pressed="false">${t.label}</button>`).join('');
-pick.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-topic]');
-  if (!btn) return;
-  chosenTopic = btn.dataset.topic;
-  pick.querySelectorAll('.chip').forEach((c) => {
-    const on = c === btn;
-    c.classList.toggle('selected', on);
-    c.setAttribute('aria-pressed', String(on));
+  let raf;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateActive); }, { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(updateActive));
+  prev.addEventListener('click', () => goTo(active - 1));
+  next.addEventListener('click', () => goTo(active + 1));
+  track.addEventListener('click', (e) => {
+    const c = e.target.closest('.card');
+    if (c && !c.classList.contains('is-active')) goTo(cards().indexOf(c));
   });
-});
+  select.addEventListener('change', render);
+  $('#shuffle').addEventListener('click', () => { all = shuffle(all); render(); goTo(select.value === 'all' ? 1 : 0); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select, dialog')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+  });
 
-body.addEventListener('input', () => { charCount.textContent = body.value.length; });
-
-function setMsg(el, text, ok) {
-  el.textContent = text;
-  el.className = `form-msg ${ok ? 'ok' : 'err'}`;
+  (async () => {
+    let letters;
+    try {
+      const res = await fetch('/api/letters', { headers: { accept: 'application/json' } });
+      if (!res.ok) throw new Error();
+      letters = (await res.json()).letters || [];
+    } catch {
+      letters = SAMPLE_LETTERS;
+      $('#preview-note').hidden = false;
+    }
+    // number letters in the order they were published (API returns newest first)
+    const n = letters.length;
+    all = shuffle(letters.map((l, i) => ({ ...l, no: n - i })));
+    render();
+  })();
 }
+
+/* ============ write-a-letter modal (every page) ============ */
+const sheet = document.createElement('dialog');
+sheet.className = 'sheet';
+sheet.setAttribute('aria-labelledby', 'write-title');
+sheet.innerHTML = `
+  <div class="sheet-stripes"></div>
+  <div class="sheet-inner">
+    <div class="sheet-head label"><span>Write a letter</span><button class="text-link" data-close>Close ✕</button></div>
+    <form id="letter-form" novalidate>
+      <h2 id="write-title">To a sister who needs it</h2>
+      <p class="sub">Write the letter you wish someone had written to you. Every letter is read before it's shared.</p>
+
+      <fieldset>
+        <legend class="label">What's it about?</legend>
+        <div class="topic-pick">${TOPICS.map((t) => `<button type="button" class="tag" data-topic="${t.id}" aria-pressed="false">${t.label}</button>`).join('')}</div>
+      </fieldset>
+
+      <div class="letter-pad">
+        <p class="pad-greet">Dear endo sister,</p>
+        <label class="sr-only" for="body">Your letter</label>
+        <textarea id="body" name="body" maxlength="3000" required placeholder="Start writing…"></textarea>
+        <div class="pad-foot">
+          <label class="label" for="name">With love,</label>
+          <input id="name" name="name" maxlength="40" autocomplete="off" placeholder="your first name (optional)" />
+        </div>
+      </div>
+      <div class="char label"><span id="char">0</span> / 3000</div>
+
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <label class="agree">
+        <input type="checkbox" id="agree" />
+        <span>I've read the <a href="/guidelines.html" target="_blank">community guidelines</a>, and I'm happy for my letter to be shared anonymously.</span>
+      </label>
+
+      <div class="sheet-actions">
+        <button class="pill" type="submit">Send my letter</button>
+      </div>
+      <p class="form-msg" role="status" id="letter-msg"></p>
+    </form>
+    <div class="thanks" hidden>
+      <p class="label kicker">Sent with love</p>
+      <h2>Thank you, sister.</h2>
+      <p>Your letter is with us now. Once it's been read, it will join the others, ready for someone who needs it.</p>
+      <button class="pill ghost" data-close>Back to the letters</button>
+    </div>
+  </div>`;
+document.body.appendChild(sheet);
+
+const form = $('#letter-form', sheet);
+const thanks = $('.thanks', sheet);
+const msg = $('#letter-msg', sheet);
+let topic = null;
+
+function openSheet() {
+  form.hidden = false; thanks.hidden = true; msg.textContent = '';
+  sheet.showModal();
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-write]')) { e.preventDefault(); openSheet(); }
+  if (e.target.closest('[data-close]')) sheet.close();
+});
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); }); // click backdrop
+if (location.hash === '#write') openSheet();
+
+$('.topic-pick', sheet).addEventListener('click', (e) => {
+  const b = e.target.closest('[data-topic]');
+  if (!b) return;
+  topic = b.dataset.topic;
+  sheet.querySelectorAll('.tag').forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+});
+const body = $('#body', sheet);
+body.addEventListener('input', () => { $('#char', sheet).textContent = body.value.length; });
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = body.value.trim();
-  if (!chosenTopic) return setMsg(msg, 'Please choose what your letter is about.', false);
-  if (text.length < 40) return setMsg(msg, 'Your letter is a little short. Could you write a few more words?', false);
-  if (!$('#agree').checked) return setMsg(msg, 'Please agree to the community guidelines first.', false);
+  if (!topic) return (msg.textContent = 'Please choose what your letter is about.');
+  if (text.length < 40) return (msg.textContent = 'Your letter is a little short. Could you write a few more words?');
+  if (!$('#agree', sheet).checked) return (msg.textContent = 'Please agree to the community guidelines first.');
 
-  const btn = form.querySelector('button[type=submit]');
-  btn.disabled = true;
-  setMsg(msg, 'Posting…', true);
+  const btn = form.querySelector('[type=submit]');
+  btn.disabled = true; msg.textContent = 'Sending…';
   try {
     const res = await fetch('/api/submit', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ body: text, topic: chosenTopic, name: $('#name').value.trim(), website: form.website.value }),
+      body: JSON.stringify({ body: text, topic, name: $('#name', sheet).value.trim(), website: form.website.value }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
-    form.reset();
-    chosenTopic = null;
-    pick.querySelectorAll('.chip').forEach((c) => { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
-    charCount.textContent = '0';
-    setMsg(msg, "Thank you. Your letter is in the post. Once it's been read, it'll join the letterbox.", true);
+    form.reset(); topic = null; $('#char', sheet).textContent = '0';
+    sheet.querySelectorAll('.tag').forEach((t) => t.setAttribute('aria-pressed', 'false'));
+    form.hidden = true; thanks.hidden = false;
   } catch (err) {
-    setMsg(msg, err.message === 'Failed to fetch' ? "We couldn't reach the letterbox. Please try again." : err.message, false);
+    msg.textContent = failedFetch(err) ? "We couldn't send your letter just now. Please try again." : err.message;
   } finally {
     btn.disabled = false;
   }
 });
 
-/* ---------------- subscribe ---------------- */
-const subForm = $('#subscribe-form');
-subForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const out = subForm.querySelector('.form-msg');
-  const btn = subForm.querySelector('button');
-  btn.disabled = true;
-  try {
-    const res = await fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: subForm.email.value.trim(), website: subForm.website.value }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Something went wrong.');
-    subForm.reset();
-    setMsg(out, "You're on the list. Keep an eye on your inbox.", true);
-  } catch (err) {
-    setMsg(out, err.message === 'Failed to fetch' ? "We couldn't sign you up just now. Please try again." : err.message, false);
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-renderTopics();
-loadLetters();
+/* ============ letters by email (about page) ============ */
+const sub = $('#subscribe-form');
+if (sub) {
+  sub.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const out = $('.form-msg', sub);
+    const btn = $('button', sub);
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: sub.email.value.trim(), website: sub.website.value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      sub.reset();
+      out.textContent = "You're on the list. Look out for a letter soon.";
+    } catch (err) {
+      out.textContent = failedFetch(err) ? "We couldn't sign you up just now. Please try again." : err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
