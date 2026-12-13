@@ -1,0 +1,10 @@
+{
+  "name": "dearendosister",
+  "private": true,
+  "type": "module",
+  "description": "Dear Endo Sister: letters of support from people with endometriosis, for people with endometriosis.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

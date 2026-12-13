@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 140" role="img" aria-label="dear endo sister">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&amp;display=swap');
+    .w { font-family: 'Gochi Hand', 'Comic Sans MS', cursive; font-size: 104px; }
+  </style>
+  <text x="0" y="104" class="w" fill="#2B0A0B">dear endo <tspan fill="#AA0003">sister</tspan></text>
+  <!-- little hand-drawn heart dotting the end -->
+  <path d="M612 46 C 600 38, 597 31, 601 26 C 605 21, 611 23, 612 28 C 613 23, 619 21, 623 26 C 627 31, 624 38, 612 46 Z" fill="#FFA1C2" stroke="#AA0003" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>

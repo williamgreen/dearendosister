@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dear Endo Sister · Letters from women who were dismissed</title>
+  <meta name="description" content="Letters of support written by people with endometriosis, for people with endometriosis. Read a letter, or write one for a sister who needs it." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Gochi+Hand&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#letters">Skip to the letters</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Dear Endo Sister, home">dear endo <span>sister</span></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links">
+        <li><a href="#letters">Letters</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#guidelines">Guidelines</a></li>
+        <li><a href="#support" class="nav-help">Find help</a></li>
+        <li><a href="#write" class="btn btn-small">Write a letter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Letters from women who were dismissed</p>
+        <h1>For every time you were told <em>it's just a bad period.</em></h1>
+        <p class="lede">Dear Endo Sister is a box of letters, written by people living with endometriosis, for people living with endometriosis. Open one when you need to hear that you're not alone, and that you were right all along.</p>
+        <div class="hero-actions">
+          <a href="#letters" class="btn">Open a letter</a>
+          <a href="#write" class="btn btn-ghost">Write to a sister</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-letter"><span>Dear endo sister,</span><i></i><i></i><i></i></div>
+          <div class="envelope-front"></div>
+        </div>
+        <img class="hero-stamp" src="/assets/stamp.svg" alt="" width="150" height="150" />
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>you are not dramatic</span><span>♥</span><span>your pain is real</span><span>♥</span><span>you deserve to be believed</span><span>♥</span><span>rest is not giving up</span><span>♥</span><span>you are not alone</span><span>♥</span>
+        <span>you are not dramatic</span><span>♥</span><span>your pain is real</span><span>♥</span><span>you deserve to be believed</span><span>♥</span><span>rest is not giving up</span><span>♥</span><span>you are not alone</span><span>♥</span>
+      </div>
+    </div>
+
+    <!-- LETTERS -->
+    <section id="letters" class="letters">
+      <div class="section-head">
+        <p class="eyebrow">The letterbox</p>
+        <h2>A letter for you</h2>
+        <p>Pick what you need today, then flick through. Swipe, use the arrows, or press ← →.</p>
+      </div>
+
+      <div class="topics" role="radiogroup" aria-label="Choose a topic" id="topics"></div>
+
+      <p class="preview-note" id="preview-note" hidden>Preview mode: these are sample letters, shown because the letterbox isn't connected yet.</p>
+
+      <div class="deck-wrap">
+        <button class="deck-arrow prev" id="prev" aria-label="Previous letter">←</button>
+        <div class="deck" id="deck" aria-live="polite" aria-roledescription="carousel">
+          <div class="deck-empty">Opening the letterbox…</div>
+        </div>
+        <button class="deck-arrow next" id="next" aria-label="Next letter">→</button>
+      </div>
+
+      <div class="deck-controls">
+        <span class="deck-count" id="count"></span>
+        <button class="link-btn" id="shuffle">Shuffle the pile</button>
+      </div>
+    </section>
+
+    <!-- SUBSCRIBE -->
+    <section class="subscribe" id="subscribe">
+      <div class="subscribe-card">
+        <img src="/assets/stamp.svg" alt="" width="96" height="96" class="subscribe-stamp" />
+        <div>
+          <h2>Letters, delivered</h2>
+          <p>Get a letter from a sister in your inbox now and then. No spam, unsubscribe any time.</p>
+        </div>
+        <form class="subscribe-form" id="subscribe-form">
+          <label class="sr-only" for="sub-email">Email address</label>
+          <input id="sub-email" type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button class="btn" type="submit">Sign me up</button>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="how">
+      <div class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Simple, slow, and kind</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Write</h3>
+          <p>Write the letter you wish someone had written to you. Your name is optional, and we never show your email (we don't even ask for it).</p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>We read it</h3>
+          <p>Every letter is read by a real person before it goes up, so the letterbox stays a safe, gentle place.</p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>It finds someone</h3>
+          <p>Your letter joins the pile, ready for a sister who's lying on the bathroom floor at 3am and needs to hear from you.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- WRITE -->
+    <section id="write" class="write">
+      <div class="write-grid">
+        <form class="letter-form" id="letter-form" novalidate>
+          <p class="eyebrow">Write a letter</p>
+          <h2>Dear endo sister,</h2>
+
+          <fieldset>
+            <legend>What's your letter about?</legend>
+            <div class="topic-pick" id="topic-pick"></div>
+          </fieldset>
+
+          <label for="body">Your letter</label>
+          <textarea id="body" name="body" rows="10" maxlength="3000" required
+            placeholder="Write something warm to someone who's just been told it's all in their head…"></textarea>
+          <div class="char-row"><span id="char-count">0</span> / 3000</div>
+
+          <label for="name">Sign off as <span class="optional">(optional)</span></label>
+          <input id="name" name="name" type="text" maxlength="40" placeholder="First name, initials, or 'a sister'" autocomplete="off" />
+
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <label class="check">
+            <input type="checkbox" name="agree" id="agree" required />
+            <span>I've read the <a href="#guidelines">community guidelines</a> and I'm happy for my letter to be published.</span>
+          </label>
+
+          <button class="btn" type="submit">Post my letter</button>
+          <p class="form-msg" role="status" id="letter-msg"></p>
+        </form>
+
+        <aside class="write-tips" aria-label="Writing tips">
+          <h3>A few writing tips</h3>
+          <div class="tip">
+            <h4>Write to one person</h4>
+            <p>Imagine one sister reading this on her worst day. What would you want her to know?</p>
+          </div>
+          <div class="tip">
+            <h4>Share, don't prescribe</h4>
+            <p>Tell her what helped you, but please don't give medical advice. Every body is different.</p>
+          </div>
+          <div class="tip">
+            <h4>It doesn't need to be perfect</h4>
+            <p>A few honest lines can mean more than a page. Letters may be lightly edited for safety.</p>
+          </div>
+          <div class="tip">
+            <h4>Keep it anonymous</h4>
+            <p>Leave out surnames, places, doctors' names or anything that could identify you or anyone else.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about-grid">
+        <div class="about-photo" aria-hidden="true">
+          <div class="polaroid"><div class="polaroid-img"></div><span>me, probably in pain</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">About</p>
+          <h2>My story, and why this exists</h2>
+          <!-- TODO: replace with the founder's own story -->
+          <p>It took years, and more appointments than I can count, before anyone took my pain seriously. I was told it was normal. That I had a low pain threshold. That it was stress. That I should try losing weight, or having a baby, or simply getting on with it.</p>
+          <p>What got me through wasn't a doctor. It was other women who'd been there, who said <em>“I believe you”</em> before anyone else did.</p>
+          <p>Dear Endo Sister is my way of passing that on. A place where those words are always waiting, written by people who truly understand, for whenever you need them.</p>
+          <p class="signoff">With love, <span>the founder</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDELINES -->
+    <section id="guidelines" class="guidelines">
+      <div class="section-head">
+        <p class="eyebrow">Community guidelines</p>
+        <h2>House rules for the letterbox</h2>
+        <p>Every letter is reviewed before it's published. Letters that don't follow these won't be posted.</p>
+      </div>
+      <ul class="rules">
+        <li><strong>Be kind.</strong> Write with warmth. This is a place of support, not debate.</li>
+        <li><strong>No medical advice.</strong> Share your experience, but don't recommend treatments, supplements or diets.</li>
+        <li><strong>Stay anonymous.</strong> No full names, contact details, social handles, locations or names of clinicians.</li>
+        <li><strong>No selling.</strong> No links, promotions, fundraising or recruitment of any kind.</li>
+        <li><strong>Everyone's welcome.</strong> Endometriosis affects women, trans and non-binary people. Letters should welcome all of them.</li>
+        <li><strong>Mind the heavy stuff.</strong> Honesty is welcome, but avoid graphic detail of self-harm, surgery or trauma.</li>
+      </ul>
+    </section>
+
+    <!-- SUPPORT -->
+    <section id="support" class="support">
+      <div class="section-head">
+        <p class="eyebrow">Find help</p>
+        <h2>If you need someone right now</h2>
+        <p>These letters are for comfort, not crisis. If you're struggling or thinking about harming yourself, please reach out to one of these.</p>
+      </div>
+      <div class="orgs">
+        <article class="org urgent">
+          <h3>In an emergency</h3>
+          <p>If you're in danger or need urgent medical help.</p>
+          <a class="org-contact" href="tel:999">Call 999</a>
+        </article>
+        <article class="org">
+          <h3>Samaritans</h3>
+          <p>Free, 24/7, for anyone who's struggling to cope.</p>
+          <a class="org-contact" href="tel:116123">Call 116 123</a>
+        </article>
+        <article class="org">
+          <h3>Shout</h3>
+          <p>Free, confidential, 24/7 text support.</p>
+          <a class="org-contact" href="sms:85258?body=SHOUT">Text SHOUT to 85258</a>
+        </article>
+        <article class="org">
+          <h3>NHS 111</h3>
+          <p>Urgent medical advice when it's not an emergency.</p>
+          <a class="org-contact" href="tel:111">Call 111</a>
+        </article>
+        <article class="org">
+          <h3>Endometriosis UK</h3>
+          <p>Helpline, support groups and information about endo.</p>
+          <a class="org-contact" href="https://www.endometriosis-uk.org" target="_blank" rel="noopener">endometriosis-uk.org</a>
+        </article>
+        <article class="org">
+          <h3>Mind</h3>
+          <p>Mental health information and support.</p>
+          <a class="org-contact" href="https://www.mind.org.uk" target="_blank" rel="noopener">mind.org.uk</a>
+        </article>
+      </div>
+      <p class="orgs-note">Outside the UK? Find a free helpline in your country at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wordmark wordmark-footer">dear endo <span>sister</span></div>
+    <p>Made with love, for every sister who was told it was all in her head.</p>
+    <p class="small">Dear Endo Sister is a peer-support project and does not provide medical advice.</p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
