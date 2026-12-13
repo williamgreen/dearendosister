@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -17,7 +17,7 @@
     <a class="logo" href="/" aria-label="Dear Endo Sister, home"><span class="logo-word">dear endo <span>sister</span></span></a>
     <div class="bar-actions">
       <a class="text-link hide-sm" href="#help">Find help</a>
-      <button class="pill" data-write>Write a letter</button>
+      <button class="pill header-pill" data-write><span class="plus" aria-hidden="true">+</span><span>Write<span class="full"> a letter</span></span></button>
     </div>
   </header>
 
@@ -46,18 +46,62 @@
 
     <section class="section help" id="help">
       <div class="wrap">
-        <p class="label kicker">Find help</p>
-        <h2 class="section-title">If you need someone <em>right now</em></h2>
-        <p class="lead">These letters are here for comfort, not crisis. If you're struggling, or thinking about harming yourself, please reach out.</p>
-        <ul class="rows">
-          <li class="urgent"><h3>Emergency</h3><p>If you're in danger or need urgent medical help.</p><a class="label" href="tel:999">Call 999</a></li>
-          <li><h3>Samaritans</h3><p>Free and open 24/7, for anyone who is struggling to cope.</p><a class="label" href="tel:116123">Call 116 123</a></li>
-          <li><h3>Shout</h3><p>Free, confidential text support, any time.</p><a class="label" href="sms:85258?body=SHOUT">Text SHOUT to 85258</a></li>
-          <li><h3>NHS 111</h3><p>Urgent medical advice when it isn't an emergency.</p><a class="label" href="tel:111">Call 111</a></li>
-          <li><h3>Endometriosis UK</h3><p>Helpline, local support groups and trusted information.</p><a class="label" href="https://www.endometriosis-uk.org" target="_blank" rel="noopener">Visit site ↗</a></li>
-          <li><h3>Mind</h3><p>Mental health information and support.</p><a class="label" href="https://www.mind.org.uk" target="_blank" rel="noopener">Visit site ↗</a></li>
-        </ul>
-        <p class="small-note">Outside the UK? Find a free helpline in your country at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+        <div class="help-head">
+          <p class="label kicker">Find help</p>
+          <h2 class="section-title">You don't have to get through this alone</h2>
+          <p class="lead">These letters are here for comfort, not crisis. If you're struggling, or thinking about harming yourself, these people are ready to listen.</p>
+        </div>
+
+        <a class="emergency" href="tel:999">
+          <span class="label">In an emergency</span>
+          <span class="emergency-num">999</span>
+          <span class="emergency-text">If you're in danger or need urgent medical help, call 999 or go to A&amp;E.</span>
+        </a>
+
+        <div class="orgs">
+          <a class="org t-sky" href="tel:116123">
+            <span class="org-logo" aria-hidden="true">S</span>
+            <span class="org-meta label">Free · 24/7</span>
+            <h3>Samaritans</h3>
+            <p>Someone to talk to, any time, about whatever you're going through.</p>
+            <span class="org-cta">Call 116 123 <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="org t-lemon" href="sms:85258?body=SHOUT">
+            <span class="org-logo" aria-hidden="true">Sh</span>
+            <span class="org-meta label">Free · Text · 24/7</span>
+            <h3>Shout</h3>
+            <p>Confidential text support if talking out loud feels like too much.</p>
+            <span class="org-cta">Text SHOUT to 85258 <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="org t-slipper" href="tel:111">
+            <span class="org-logo" aria-hidden="true">111</span>
+            <span class="org-meta label">Free · 24/7</span>
+            <h3>NHS 111</h3>
+            <p>Urgent medical advice when it isn't an emergency, including flare-ups.</p>
+            <span class="org-cta">Call 111 <i aria-hidden="true">→</i></span>
+          </a>
+          <a class="org t-peach" href="https://www.endometriosis-uk.org" target="_blank" rel="noopener">
+            <span class="org-logo" aria-hidden="true">E</span>
+            <span class="org-meta label">Endo support</span>
+            <h3>Endometriosis UK</h3>
+            <p>A helpline, local support groups and information you can trust.</p>
+            <span class="org-cta">Visit their site <i aria-hidden="true">↗</i></span>
+          </a>
+          <a class="org t-mint" href="https://www.mind.org.uk" target="_blank" rel="noopener">
+            <span class="org-logo" aria-hidden="true">M</span>
+            <span class="org-meta label">Mental health</span>
+            <h3>Mind</h3>
+            <p>Information and support for your mental health, alongside your physical health.</p>
+            <span class="org-cta">Visit their site <i aria-hidden="true">↗</i></span>
+          </a>
+          <a class="org t-paper" href="https://findahelpline.com" target="_blank" rel="noopener">
+            <span class="org-logo" aria-hidden="true">★</span>
+            <span class="org-meta label">Outside the UK</span>
+            <h3>Find a Helpline</h3>
+            <p>Free, confidential helplines in your own country.</p>
+            <span class="org-cta">findahelpline.com <i aria-hidden="true">↗</i></span>
+          </a>
+        </div>
       </div>
     </section>
   </main>

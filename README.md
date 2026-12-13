@@ -42,7 +42,7 @@ site loads ──▶ /api/letters ──▶ approved letters (cached ~60s)
 - **Pages:** `public/index.html` (the letters, plus Find help), `public/about.html` (founder's story, how it works, letters by email) and `public/guidelines.html`. The write-a-letter form is a pop-up built in `public/app.js`, so it's available on every page.
 - **About story:** placeholder text marked with a `TODO` in `about.html`, ready for the founder's own words.
 - **Topics:** defined in `public/app.js` (`TOPICS`) and `api/_lib.js` (`TOPIC_IDS` / `TOPIC_LABELS`). Keep the ids in sync.
-- **Brand:** colours and fonts are CSS variables at the top of `public/styles.css`. Palette: Chilli `#AA0003`, Hot Rose `#FFA1C2`, Ballet Slipper `#FFD6DE`, Lemon `#FFF3B2`, on cream `#FBF3EE`. Type: Instrument Serif (headings), Newsreader (letters and body text), Barlow Condensed (small capitals), Caveat (wordmark only). Swap the wordmark for the hand-lettered logo once it's final.
+- **Brand:** colours and fonts are CSS variables at the top of `public/styles.css`. Palette: Chilli `#AA0003`, Hot Rose `#FFA1C2`, Ballet Slipper `#FFD6DE`, Lemon `#FFF3B2`, on cream `#FBF3EE`. Pastels: Peach `#FAD2C4`, Sky `#D4E9F3`, Mint `#D8EEDF`. Type: Bricolage Grotesque throughout (condensed for headings, normal width for text). Swap the wordmark for the hand-lettered logo once it's final.
 - **Support numbers** are UK-focused (999, Samaritans, Shout, NHS 111, Endometriosis UK, Mind). Check they're current before launch.
 
 ## Not built yet / ideas

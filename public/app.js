@@ -12,7 +12,7 @@ const TOPICS = [
   { id: 'hope', label: 'Hope' },
 ];
 const topicLabel = (id) => TOPICS.find((t) => t.id === id)?.label ?? 'A letter';
-const THEMES = ['t-lemon', 't-slipper', 't-paper', 't-rose', 't-slipper', 't-lemon', 't-chilli'];
+const THEMES = ['t-lemon', 't-sky', 't-slipper', 't-peach', 't-mint', 't-paper'];
 
 // Shown only when the API can't be reached (local design preview). Never shown on a connected site.
 const SAMPLE_LETTERS = [
@@ -44,14 +44,14 @@ if (track) {
   const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   const introCard = () => `
-    <article class="card t-chilli intro" data-intro>
+    <article class="card t-rose intro" data-intro>
       <div class="card-top label"><span>Dear endo sister</span><span class="star">★</span></div>
       <div>
         <h1>Letters from women who were <em>dismissed.</em></h1>
       </div>
       <div style="display:grid;gap:22px">
         <p>Written by people living with endometriosis, for anyone who needs to hear: you're not imagining it, and you're not alone.</p>
-        <span class="swipe-hint label">Swipe to read</span>
+        <span class="swipe-hint label">Swipe to read <span aria-hidden="true">→</span></span>
       </div>
     </article>`;
 
@@ -60,7 +60,7 @@ if (track) {
       <div class="card-top label"><span>No. ${String(l.no).padStart(3, '0')}</span><span class="star">★</span><span>${esc(topicLabel(l.topic))}</span></div>
       <h2 class="card-greet">Dear endo sister,</h2>
       <div class="card-body" tabindex="0">${esc(l.body)}</div>
-      <div class="card-sign"><span class="label">With love</span><em>${esc(l.name?.trim() || 'a sister')}</em></div>
+      <div class="card-sign"><span class="label">With love,</span><strong>${esc(l.name?.trim() || 'a sister')}</strong></div>
     </article>`;
 
   const emptyCard = (msg) => `
@@ -143,9 +143,8 @@ const sheet = document.createElement('dialog');
 sheet.className = 'sheet';
 sheet.setAttribute('aria-labelledby', 'write-title');
 sheet.innerHTML = `
-  <div class="sheet-stripes"></div>
-  <div class="sheet-inner">
-    <div class="sheet-head label"><span>Write a letter</span><button class="text-link" data-close>Close ✕</button></div>
+    <div class="sheet-inner">
+    <div class="sheet-head label"><span>★ Write a letter</span><button class="close" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
     <form id="letter-form" novalidate>
       <h2 id="write-title">To a sister who needs it</h2>
       <p class="sub">Write the letter you wish someone had written to you. Every letter is read before it's shared.</p>
@@ -161,7 +160,7 @@ sheet.innerHTML = `
         <textarea id="body" name="body" maxlength="3000" required placeholder="Start writing…"></textarea>
         <div class="pad-foot">
           <label class="label" for="name">With love,</label>
-          <input id="name" name="name" maxlength="40" autocomplete="off" placeholder="your first name (optional)" />
+          <input id="name" name="name" maxlength="40" autocomplete="off" placeholder="first name (optional)" />
         </div>
       </div>
       <div class="char label"><span id="char">0</span> / 3000</div>
@@ -173,16 +172,14 @@ sheet.innerHTML = `
         <span>I've read the <a href="/guidelines.html" target="_blank">community guidelines</a>, and I'm happy for my letter to be shared anonymously.</span>
       </label>
 
-      <div class="sheet-actions">
-        <button class="pill" type="submit">Send my letter</button>
-      </div>
+      <button class="pill" type="submit">Send my letter</button>
       <p class="form-msg" role="status" id="letter-msg"></p>
     </form>
     <div class="thanks" hidden>
-      <p class="label kicker">Sent with love</p>
+      <div class="big-star" aria-hidden="true">★</div>
       <h2>Thank you, sister.</h2>
       <p>Your letter is with us now. Once it's been read, it will join the others, ready for someone who needs it.</p>
-      <button class="pill ghost" data-close>Back to the letters</button>
+      <button class="pill soft" data-close>Back to the letters</button>
     </div>
   </div>`;
 document.body.appendChild(sheet);
