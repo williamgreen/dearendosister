@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Source for public/og.png (link preview). Render with design/render-og.sh -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&display=swap" rel="stylesheet" />
+<style>
+  :root { --chilli:#AA0003; --rose:#FFA1C2; --slipper:#FFD6DE; --lemon:#FFF3B2; --peach:#FAD2C4; --sky:#D4E9F3; --cream:#FCF6F1; --ink:#561316; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { background: var(--cream); font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); position: relative; }
+  .d { font-weight: 600; font-variation-settings: 'opsz' 96, 'wdth' 78; letter-spacing: -.025em; line-height: .95; }
+  .label { font-weight: 600; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; font-variation-settings: 'opsz' 12, 'wdth' 85; }
+
+  .left { position: absolute; left: 72px; top: 64px; bottom: 64px; width: 560px; display: flex; flex-direction: column; justify-content: space-between; }
+  .mark { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 34px; font-variation-settings: 'opsz' 96, 'wdth' 78; letter-spacing: -.03em; }
+  .mark span { color: var(--chilli); }
+  .mark i { font-style: normal; color: var(--rose); font-size: 26px; }
+  h1 { font-size: 88px; color: var(--chilli); }
+  h1 em { font-style: normal; color: var(--ink); }
+  .sub { font-size: 24px; line-height: 1.4; color: rgba(86,19,22,.72); max-width: 470px; margin-top: 22px; }
+  .foot { color: var(--chilli); }
+
+  .stack { position: absolute; right: 96px; top: 50%; width: 380px; height: 470px; transform: translateY(-50%); }
+  .card { position: absolute; inset: 0; border-radius: 30px; padding: 34px; display: flex; flex-direction: column; }
+  .c3 { background: var(--sky); transform: rotate(9deg) translate(40px, 10px); }
+  .c2 { background: var(--rose); transform: rotate(-7deg) translate(-36px, 12px); }
+  .c1 { background: var(--lemon); box-shadow: 0 30px 60px -30px rgba(86,19,22,.35); }
+  .top { display: flex; justify-content: space-between; color: var(--chilli); }
+  .greet { font-size: 50px; color: var(--chilli); margin: 30px 0 18px; }
+  .lines { display: grid; gap: 14px; }
+  .lines i { display: block; height: 12px; border-radius: 6px; background: rgba(86,19,22,.14); }
+  .sign { margin-top: auto; background: rgba(255,255,255,.6); border-radius: 16px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .sign b { font-size: 22px; font-weight: 600; font-variation-settings: 'opsz' 14, 'wdth' 85; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="mark"><i>★</i><b style="font-weight:inherit">dear endo <span>sister</span></b></div>
+    <div>
+      <h1 class="d">Letters from women who were <em>dismissed.</em></h1>
+      <p class="sub">Words of support, written by people living with endometriosis, for anyone who needs them.</p>
+    </div>
+    <div class="label foot">Read a letter · Write a letter</div>
+  </div>
+
+  <div class="stack">
+    <div class="card c3"></div>
+    <div class="card c2"></div>
+    <div class="card c1">
+      <div class="top label"><span>No. 001</span><span>★</span><span>Hope</span></div>
+      <div class="greet d">Dear endo sister,</div>
+      <div class="lines"><i></i><i></i><i style="width:82%"></i><i style="width:0;height:6px;background:none"></i><i></i><i style="width:64%"></i></div>
+      <div class="sign"><span class="label" style="color:rgba(86,19,22,.6)">With love,</span><b>a sister</b></div>
+    </div>
+  </div>
+</body>
+</html>
